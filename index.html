@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เคล็ดลับการเลี้ยงแมวให้อ้วนถ้วนสมบูรณ์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Custom Properties (Theme: Pastel Purple & White) --- */
+        :root {
+            --bg-primary: #F7F5FA;
+            --bg-white: #FFFFFF;
+            --purple-dark: #6C5CE7;
+            --purple-main: #A29BFE;
+            --purple-light: #EFECF9;
+            --purple-pastel: #E8E5F7;
+            --text-color: #2D3436;
+            --text-muted: #636E72;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header / Hero Section --- */
+        header {
+            background: linear-gradient(135deg, var(--purple-light), var(--bg-white));
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--purple-pastel);
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.05);
+        }
+
+        header h1 {
+            color: var(--purple-dark);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Disclaimer Alert --- */
+        .disclaimer {
+            background-color: #FFF3CD;
+            border-left: 5px solid #FFC107;
+            color: #856404;
+            padding: 15px;
+            margin: 30px auto 10px auto;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            max-width: 800px;
+        }
+
+        /* --- Interactive Tabs Navigation --- */
+        .tab-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-white);
+            border: 2px solid var(--purple-pastel);
+            color: var(--purple-dark);
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--purple-main);
+            color: var(--bg-white);
+            border-color: var(--purple-main);
+            box-shadow: 0 4px 15px rgba(162, 155, 254, 0.4);
+        }
+
+        /* --- Steps Content Area --- */
+        .content-section {
+            background-color: var(--bg-white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.03);
+            margin-bottom: 40px;
+            min-height: 350px;
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed var(--purple-pastel);
+            padding-bottom: 15px;
+        }
+
+        .step-number {
+            background-color: var(--purple-dark);
+            color: var(--bg-white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step-title {
+            color: var(--purple-dark);
+            font-size: 1.6rem;
+        }
+
+        /* --- Detail Layout --- */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .detail-card {
+            background-color: var(--purple-light);
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid var(--purple-main);
+        }
+
+        .detail-card h4 {
+            color: var(--purple-dark);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .tip-box {
+            background-color: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--purple-pastel);
+            margin-top: 60px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .content-section { padding: 25px; }
+            .step-title { font-size: 1.3rem; }
+            .tab-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>How to เลี้ยงน้องแมวยังไงให้อ้วนถ้วนสมบูรณ์ ✨</h1>
+        <p>คู่มือการเพิ่มน้ำหนักและบำรุงเจ้าเหมียวอย่างถูกวิธี เพื่อหุ่นตุ้ยนุ้ยน่ากอด และมีสุขภาพที่แข็งแรงในเวลาเดียวกัน</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="disclaimer">
+            <strong>💡 ข้อควรระวังจากผู้เชี่ยวชาญ:</strong> การเลี้ยงแมวให้อ้วนควรเน้นที่ "โครงสร้างหนาและมีกล้ามเนื้อที่สมบูรณ์" ไม่ใช่การปล่อยให้อ้วนลงพุงจนเกิดโรคอ้วน (Obesity) ซึ่งอาจส่งผลเสียต่อข้อต่อและหัวใจของน้องได้ครับ
+        </div>
+
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchStep(1)">ขั้นตอนที่ 1: ตรวจสุขภาพ</button>
+            <button class="tab-btn" onclick="switchStep(2)">ขั้นตอนที่ 2: ปรับสูตรอาหาร</button>
+            <button class="tab-btn" onclick="switchStep(3)">ขั้นตอนที่ 3: เทคนิคกระตุ้นอาหาร</button>
+            <button class="tab-btn" onclick="switchStep(4)">ขั้นตอนที่ 4: เสริมวิตามิน</button>
+        </div>
+
+        <div class="content-section">
+            
+            <div id="step1" class="step-content active">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">ตรวจสุขภาพและถ่ายพยาธิ (รากฐานสำคัญ)</h3>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4>ทำไมแมวกินเท่าไหร่ก็ไม่อ้วน?</h4>
+                        <p>บ่อยครั้งที่น้องแมวตัวผอมเกิดจากปัญหาพยาธิในลำไส้แย่งสารอาหาร หรือมีโรคแฝง เช่น ช่องปากอักเสบทำให้เจ็บเหงือกจนกินอาหารไม่ได้ หรือโรคไต โรคต่อมไทรอยด์เป็นพิษ</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>แนวทางปฏิบัติ</h4>
+                        <p>พาน้องแมวไปถ่ายพยาธิทุกๆ 3-6 เดือนตามคำแนะนำของสัตวแพทย์ และตรวจสุขภาพประจำปีเพื่อเช็คค่าเลือดและฟัน</p>
+                    </div>
+                    <div class="tip-box">
+                        <strong>📌 Pro Tip:</strong> หากโครงสร้างกระดูกและฟันของน้องแมวแข็งแรง จะช่วยให้การบดเคี้ยวอาหารมีประสิทธิภาพมากขึ้น น้ำหนักจะขึ้นได้ง่ายครับ
+                    </div>
+                </div>
+            </div>
+
+            <div id="step2" class="step-content">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">การปรับสูตรอาหารเน้นโปรตีนและไขมันดี</h3>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4>เลือกอาหารสูตร Kitten หรือสูตรเพิ่มน้ำหนัก</h4>
+                        <p>อาหารแมวเด็ก (Kitten) จะมีพลังงาน โปรตีน และไขมันสูงกว่าสูตรแมวโตทั่วไป เหมาะมากสำหรับนำมาบำรุงแมวโตที่ผอมแห้งให้มีเนื้อมีหนังเร็วขึ้น</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>ผสมอาหารเปียก (Wet Food) หรืออาหารดิบ (Barf)</h4>
+                        <p>อาหารเปียกมีกลิ่นหอมชวนกินและย่อยง่าย ควรเลือกสูตร High Protein หรือทำอาหารปรุงสุกเอง เช่น อกไก่ต้ม พรมด้วยน้ำซุปกระดูกเคี่ยว (ห้ามใส่เกลือหรือเครื่องปรุงรสเด็ดขาด)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step3" class="step-content">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">เทคนิคการเพิ่มความอยากอาหารและการจัดมื้อ</h3>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4>อุ่นอาหารเพิ่มกลิ่นหอม</h4>
+                        <p>ประสาทสัมผัสการดมกลิ่นของแมวส่งผลต่อความอยากอาหารอย่างมาก การนำอาหารเปียกไปอุ่นไมโครเวฟไฟอ่อนๆ ให้พออุ่น (ห้ามร้อนจัด) จะช่วยกระจายกลิ่นหอมจนน้องแมวต้องเดินตามมาอ้อนขออาหาร</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>แบ่งเป็นมื้อย่อย แต่บ่อยขึ้น (Free Feeding / หลายมื้อ)</h4>
+                        <p>กระเพาะแมวมีขนาดเล็ก การอัดอาหารมื้อใหญ่ทีเดียวอาจทำให้อาเจียน ลองแบ่งเป็นวันละ 4-6 มื้อเล็กๆ หรือตั้งอาหารเม็ดทิ้งไว้ตลอดเวลาสลับกับอาหารเปียกตามเวลา</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step4" class="step-content">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">การเสริมวิตามินบำรุงและปรับพฤติกรรม</h3>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4>วิตามินและเจลเพิ่มน้ำหนัก (Nutri-plus gel)</h4>
+                        <p>อาหารเสริมรูปแบบเจลที่มีความหนาแน่นของพลังงานสูง มีวิตามินรวมที่ช่วยกระตุ้นความอยากอาหาร และช่วยให้ดูดซึมสารอาหารไปใช้ได้ดียิ่งขึ้น</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>ลดความเครียดและเพิ่มการนอนหลับ</h4>
+                        <p>แมวที่เครียดจะหลั่งฮอร์โมนที่ทำให้น้ำหนักลด จัดมุมสงบส่วนตัวให้อากาศถ่ายเท และให้น้องได้นอนหลับพักผ่อนอย่างเต็มที่หลังจากกินอิ่ม</p>
+                    </div>
+                    <div class="tip-box">
+                        <strong>⚠️ ข้อควรระวังสูงสุด:</strong> หลีกเลี่ยงอาหารที่มีโซเดียมสูง ขนมขบเคี้ยวคน หรือการตามใจด้วยขนมแมวเลียมากเกินไป เพราะจะทำให้แมวขาดสารอาหารหลักและเสี่ยงเป็นโรคไต
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 คู่มือดูแลสัตว์เลี้ยงออนไลน์ | ออกแบบด้วยความรักโทนพาสเทลเพื่อทาสแมวทุกคน 💜</p>
+    </footer>
+
+    <script>
+        function switchStep(stepNumber) {
+            // 1. นำคลาส active ออกจากปุ่มกดทั้งหมด
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // 2. นำคลาส active ออกจากเนื้อหาทั้งหมด
+            const contents = document.querySelectorAll('.step-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // 3. ใส่คลาส active ให้กับปุ่มและเนื้อหาที่เลือกตาม ID
+            // อ้างอิงปุ่มผ่านดัชนี Array (stepNumber - 1)
+            buttons[stepNumber - 1].classList.add('active');
+            document.getElementById(`step1`).classList.remove('active');
+            document.getElementById(`step2`).classList.remove('active');
+            document.getElementById(`step3`).classList.remove('active');
+            document.getElementById(`step4`).classList.remove('active');
+            
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
